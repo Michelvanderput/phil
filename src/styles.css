@@ -1,0 +1,5 @@
+html,body{margin:0;height:100%;background:#f4f1ec;overflow:hidden;touch-action:none}
+body{display:grid;place-items:center;font:15px system-ui,-apple-system,"Segoe UI",sans-serif;color:#0b0b0b;cursor:crosshair}
+#root{display:contents}
+svg{width:min(78vmin,720px);height:min(78vmin,720px);display:block;overflow:visible}
+.hint{position:fixed;left:0;right:0;bottom:22px;text-align:center;color:#6b675f;font-size:14px;letter-spacing:.01em}
