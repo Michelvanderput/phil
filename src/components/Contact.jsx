@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { gsap, useGSAP, SplitText, isCoarse } from "../lib/gsap.js";
+import { gsap, useGSAP, SplitText, isCoarse, padMasks } from "../lib/gsap.js";
 import { email } from "../data.js";
 import Logo from "./Logo.jsx";
 
@@ -19,9 +19,11 @@ export default function Contact() {
 
       SplitText.create(".contact__title", {
         type: "lines,chars", mask: "lines", autoSplit: true,
-        onSplit: (self) =>
-          gsap.from(self.chars, { yPercent: 120, rotate: 8, duration: 1.2, ease: "expo.out", stagger: 0.025,
-            scrollTrigger: { trigger: ".contact__title", start: "top 80%", once: true } }),
+        onSplit: (self) => {
+          padMasks(self);
+          return gsap.from(self.chars, { yPercent: 120, rotate: 8, duration: 1.2, ease: "expo.out", stagger: 0.025,
+            scrollTrigger: { trigger: ".contact__title", start: "top 80%", once: true } });
+        },
       });
 
       // klapborden: arm omhoog, dan dichtklappen
