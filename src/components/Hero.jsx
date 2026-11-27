@@ -39,20 +39,20 @@ export default function Hero({ ready }) {
       </div>
 
       <div className="hero__logo-wrap">
-        <div className="hero__logo" data-cursor="Hoi!">
+        <div className="hero__logo" data-cursor="Hi!">
           <Logo wander intro />
         </div>
       </div>
 
       <h1 className="hero__title">
-        <span className="line"><span>Ik vertel</span></span>
-        <span className="line"><span>verhalen</span></span>
-        <span className="line"><span className="it">in beeld.</span></span>
+        <span className="line"><span>I tell</span></span>
+        <span className="line"><span>stories</span></span>
+        <span className="line"><span className="it">on screen.</span></span>
       </h1>
 
       <div className="hero__foot">
-        <p>Regie, camera en montage voor merken, muziek en mensen met iets te vertellen. Elk frame is een keuze.</p>
-        <span className="hero__scroll">Scroll om af te spelen <b>▶</b></span>
+        <p>Direction, camera and editing for brands, music and people with something to say. Every frame is a choice.</p>
+        <span className="hero__scroll">Scroll to play <b>▶</b></span>
       </div>
     </section>
   );

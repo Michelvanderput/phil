@@ -70,13 +70,13 @@ export default function Work() {
   return (
     <section className="work" id="werk" ref={root}>
       <div className="work__head">
-        <h2 className="work__title">Geselecteerd werk</h2>
+        <h2 className="work__title">Selected work</h2>
         <span className="work__count">({String(films.length).padStart(2, "0")} clips)</span>
       </div>
 
       <ul className="work__list">
         {films.map((f, i) => (
-          <li key={f.title} className="row" data-cursor="Speel af">
+          <li key={f.title} className="row" data-cursor="Play">
             <i className="row__line" />
             <a href="#werk" onClick={(e) => e.preventDefault()}>
               <span className="row__mask"><span className="row__in row__idx">{String(i + 1).padStart(2, "0")}</span></span>

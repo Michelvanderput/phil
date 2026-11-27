@@ -2,8 +2,8 @@ import { useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, timecode } from "../lib/gsap.js";
 import { scrollTo } from "../lib/scroll.js";
 
-const clips = [["Intro", "#top"], ["Werk", "#werk"], ["Proces", "#proces"], ["Over", "#over"], ["Contact", "#contact"]];
-const TOTAL = 180; // fictieve filmduur in seconden
+const clips = [["Intro", "#top"], ["Work", "#werk"], ["Process", "#proces"], ["About", "#over"], ["Contact", "#contact"]];
+const TOTAL = 180; // fictional film duration in seconds
 
 /** Scroll-voortgang als montage-tijdlijn: clips per sectie, playhead en timecode. */
 export default function Timeline() {
@@ -47,7 +47,7 @@ export default function Timeline() {
   );
 
   return (
-    <nav className="tl" ref={root} aria-label="Navigatie tijdlijn">
+    <nav className="tl" ref={root} aria-label="Timeline navigation">
       <div className="tl__track">
         {clips.map(([l, h], i) => (
           <a key={h} href={h} className={`tl__clip ${active === i ? "is-on" : ""}`} onClick={(e) => { e.preventDefault(); scrollTo(starts.current[i] ?? h); }}>

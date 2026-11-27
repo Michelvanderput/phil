@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { gsap, useGSAP, reduceMotion } from "../lib/gsap.js";
 import Still from "./Still.jsx";
 
-/** Voor/na colorgrade: sleep de handle. Zonder interactie veegt hij zelf heen en weer. */
+/** Before/after color grade: drag the handle. Without interaction it sweeps back and forth on its own. */
 export default function Grade() {
   const root = useRef(null);
 
@@ -37,7 +37,7 @@ export default function Grade() {
   );
 
   return (
-    <figure className="grade" ref={root} data-cursor="Sleep">
+    <figure className="grade" ref={root} data-cursor="Drag">
       <div className="grade__flat"><Still kind="dusk" /></div>
       <div className="grade__top"><Still kind="dusk" /></div>
       <span className="grade__tag grade__tag--l">Grade</span>

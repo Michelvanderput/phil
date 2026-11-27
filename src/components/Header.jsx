@@ -3,7 +3,7 @@ import { gsap, useGSAP, ScrollTrigger } from "../lib/gsap.js";
 import { scrollTo } from "../lib/scroll.js";
 import Logo from "./Logo.jsx";
 
-const links = [["Werk", "#werk"], ["Proces", "#proces"], ["Over", "#over"], ["Contact", "#contact"]];
+const links = [["Work", "#werk"], ["Process", "#proces"], ["About", "#over"], ["Contact", "#contact"]];
 
 export default function Header() {
   const root = useRef(null);
@@ -21,7 +21,7 @@ export default function Header() {
 
   return (
     <header className="hdr" ref={root}>
-      <a href="#top" className="hdr__logo" data-cursor="Home" onClick={(e) => { e.preventDefault(); scrollTo(0); }} aria-label="Naar boven">
+      <a href="#top" className="hdr__logo" data-cursor="Home" onClick={(e) => { e.preventDefault(); scrollTo(0); }} aria-label="Back to top">
         <Logo />
       </a>
       <nav className="hdr__nav">

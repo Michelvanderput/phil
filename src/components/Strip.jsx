@@ -26,7 +26,7 @@ export default function Strip() {
 
   const frames = [...strip, ...strip];
   return (
-    <section className="strip" ref={root} aria-label="Diensten">
+    <section className="strip" ref={root} aria-label="Services">
       <div className="strip__reel">
         <div className="strip__track">
           {[0, 1].map((k) => (

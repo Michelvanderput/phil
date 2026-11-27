@@ -45,7 +45,7 @@ export default function Reel() {
 
   return (
     <section className="reel" id="reel" ref={root}>
-      <div className="reel__frame" data-cursor="Knip">
+      <div className="reel__frame" data-cursor="Cut">
         <div className="reel__inner">
           {scenes.map((k) => <div className="reel__scene" key={k}><Still kind={k} /></div>)}
         </div>

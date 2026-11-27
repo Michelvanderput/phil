@@ -3,7 +3,7 @@ import { gsap, useGSAP, SplitText, isCoarse } from "../lib/gsap.js";
 import { email } from "../data.js";
 import Logo from "./Logo.jsx";
 
-const date = new Intl.DateTimeFormat("nl-NL", { day: "2-digit", month: "2-digit", year: "2-digit" }).format(new Date());
+const date = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "2-digit", year: "2-digit" }).format(new Date());
 
 export default function Contact() {
   const root = useRef(null);
@@ -55,17 +55,17 @@ export default function Contact() {
 
   const clap = () => { setTake((t) => t + 1); snapRef.current?.(); };
 
-  const fields = [["Productie", "Jouw project"], ["Regie", "Phil"], ["Camera", "Phil"], ["Scene", "01"], ["Take", String(take).padStart(2, "0")], ["Datum", date]];
+  const fields = [["Production", "Your project"], ["Director", "Phil"], ["Camera", "Phil"], ["Scene", "01"], ["Take", String(take).padStart(2, "0")], ["Date", date]];
 
   return (
     <section className="contact dark" id="contact" ref={root}>
       <div className="contact__bg" />
       <div className="contact__in">
         <p className="contact__label">(Contact)</p>
-        <h2 className="contact__title">Klaar voor <span className="it">jouw take?</span></h2>
+        <h2 className="contact__title">Ready for <span className="it">your take?</span></h2>
 
         <div className="contact__row">
-          <div className="clap" role="button" tabIndex={0} data-cursor="Klap!" onClick={clap} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && clap()} aria-label="Klap het klapbord">
+          <div className="clap" role="button" tabIndex={0} data-cursor="Clap!" onClick={clap} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && clap()} aria-label="Snap the clapperboard">
             <div className="clap__arm" />
             <div className="clap__top" />
             <div className="clap__board">

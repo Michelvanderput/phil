@@ -37,14 +37,14 @@ export default function Process() {
   return (
     <section className="proc dark" id="proces" ref={root}>
       <div className="proc__hud">
-        <span>Proces</span>
+        <span>Process</span>
         <span><b className="proc__n">01</b> / {String(steps.length).padStart(2, "0")}</span>
       </div>
       <div className="proc__track">
         <div className="proc__intro">
-          <p className="proc__label">(Proces)</p>
-          <h2>Van script<br />tot <span className="it">grade.</span></h2>
-          <p>Vier stappen, één verhaal. Scroll door de rol.</p>
+          <p className="proc__label">(Process)</p>
+          <h2>From script<br />to <span className="it">grade.</span></h2>
+          <p>Four steps, one story. Scroll through the reel.</p>
         </div>
         {steps.map((s) => (
           <article className="pcard" key={s.n}>

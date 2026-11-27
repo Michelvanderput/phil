@@ -30,14 +30,14 @@ export default function About() {
 
   return (
     <section className="about" id="over" ref={root}>
-      <p className="about__label">(Over)</p>
+      <p className="about__label">(About)</p>
       <div className="about__logo"><Logo /></div>
       <p className="about__text">
-        Ik ben Phil, filmmaker en editor. Ik filmde mijn eerste verhaal omdat ik wilde zien wat de lens zag, en ontdekte in de montage waar het echt gebeurt. Ritme, stilte, een goed getimede cut: daar wint een film je aandacht.
+        I'm Phil, a filmmaker and editor. I shot my first story because I wanted to see what the lens saw, and found out in the edit that this is where it really happens. Rhythm, silence, a well-timed cut: that's where a film wins your attention.
       </p>
 
       <Grade />
-      <p className="about__cap">Sleep over het beeld: links na de grade, rechts het ruwe log-materiaal.</p>
+      <p className="about__cap">Drag across the frame: graded on the left, raw log footage on the right.</p>
 
       <div className="stats">
         {stats.map((s) => (
