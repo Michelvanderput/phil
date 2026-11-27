@@ -57,7 +57,7 @@ h1,h2,p{margin:0}
 .hero__scroll{font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .hero__scroll b{display:inline-block;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
-@media (max-width:760px){.hero__logo-wrap{width:92vw;top:34%}.hero__meta span:last-child{display:none}}
+
 
 /* ---------- marquee ---------- */
 .mq{padding:clamp(40px,8vw,120px) 0;overflow:hidden}
@@ -133,3 +133,41 @@ h1,h2,p{margin:0}
 @media (max-width:760px){.contact__logo{position:relative;right:auto;bottom:auto;align-self:flex-end;margin-top:32px;width:55vw}.foot{padding-top:48px}}
 
 @media (prefers-reduced-motion:reduce){.hero__scroll b{animation:none}}
+
+/* ---------- mobiel ---------- */
+@media (max-width:760px){
+  .hdr{padding:12px var(--gut)}
+  .hdr__logo{width:38px;height:38px}
+  .hdr__nav{gap:18px}
+
+  .hero{grid-template-rows:auto 1fr auto auto;padding-top:calc(var(--gut) + 56px);gap:0}
+  .hero__meta span:last-child{display:none}
+  .hero__logo-wrap{position:relative;right:auto;top:auto;translate:none;grid-row:2;align-self:center;justify-self:center;width:min(68vw,320px);margin:4vh 0 -6vw}
+  .hero__title{grid-row:3;align-self:end;font-size:clamp(3.4rem,19vw,6rem);line-height:.88;letter-spacing:-.05em}
+  .hero__foot{grid-row:4;margin-top:24px;display:block}
+  .hero__scroll{display:none}
+  .hero__foot p{max-width:none;font-size:15px}
+
+  .mq{padding:48px 0}
+  .mq__item{font-size:clamp(2.8rem,15vw,4.5rem)}
+
+  .work{padding:72px var(--gut)}
+  .work__title{font-size:clamp(2.6rem,12vw,4rem)}
+  .row a{padding:20px 0 24px;row-gap:12px}
+  .row__name{font-size:clamp(2.4rem,11vw,3.6rem)}
+  .row__thumb{aspect-ratio:3/2;border-radius:16px;margin-top:4px}
+
+  .about{min-height:0;padding:72px var(--gut)}
+  .about__logo{position:relative;right:auto;top:auto;width:42vw;margin:0 0 28px auto}
+  .about__text{font-size:clamp(1.7rem,7.4vw,2.4rem);line-height:1.15}
+  .stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin-top:48px}
+  .stat__big{font-size:clamp(2.6rem,13vw,4rem)}
+  .stat__l{font-size:12px}
+  .pill{padding:9px 16px;font-size:14px}
+
+  .contact{min-height:0}
+  .contact__title{font-size:clamp(3.2rem,17vw,5.5rem)}
+  .mail{font-size:1.15rem;padding:16px 26px;width:100%;justify-content:space-between}
+  .contact__logo{position:relative;right:auto;bottom:auto;align-self:center;margin:44px 0 0;width:62vw}
+  .foot{padding-top:40px;flex-direction:column;gap:12px}
+}
