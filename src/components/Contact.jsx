@@ -38,6 +38,7 @@ export default function Contact() {
           .fromTo(".clap__flash", { opacity: 0.9 }, { opacity: 0, duration: 0.4 }, "<");
       };
       gsap.from(body, { y: 80, opacity: 0, rotate: -3, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: body, start: "top 90%", once: true, onEnter: () => gsap.delayedCall(0.9, snapRef.current) } });
+      gsap.fromTo(".contact__title", { fontStretch: "72%" }, { fontStretch: "100%", ease: "none", scrollTrigger: { trigger: ".contact__title", start: "top 95%", end: "top 35%", scrub: true } });
       gsap.from(".contact__logo", { yPercent: 40, opacity: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".contact__logo", start: "top 100%", once: true } });
 
       if (!isCoarse) {
