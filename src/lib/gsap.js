@@ -31,3 +31,9 @@ export function revealLines(el, vars = {}) {
 }
 
 export { gsap, ScrollTrigger, SplitText, useGSAP };
+
+/** Seconden -> mm:ss:ff (24 fps) */
+export function timecode(sec) {
+  const s = Math.max(0, sec), f = Math.floor((s % 1) * 24), ss = Math.floor(s % 60), m = Math.floor(s / 60);
+  return [m, ss, f].map((n) => String(n).padStart(2, "0")).join(":");
+}

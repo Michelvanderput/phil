@@ -1,34 +1,20 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { gsap, useGSAP, ScrollTrigger } from "../lib/gsap.js";
 import { scrollTo } from "../lib/scroll.js";
 import Logo from "./Logo.jsx";
 
-const links = [["Werk", "#werk"], ["Over", "#over"], ["Contact", "#contact"]];
-
-function Time() {
-  const [t, setT] = useState("");
-  useGSAP(() => {
-    const tick = () =>
-      setT(new Intl.DateTimeFormat("nl-NL", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" }).format(new Date()));
-    tick();
-    const id = setInterval(tick, 10000);
-    return () => clearInterval(id);
-  });
-  return <span className="hdr__time">Amsterdam {t}</span>;
-}
+const links = [["Werk", "#werk"], ["Proces", "#proces"], ["Over", "#over"], ["Contact", "#contact"]];
 
 export default function Header() {
   const root = useRef(null);
 
   useGSAP(
     () => {
-      // verbergen bij omlaag scrollen, tonen bij omhoog
-      const show = gsap.to(root.current, { yPercent: -120, paused: true, duration: 0.5, ease: "power3.inOut" });
+      const hide = gsap.to(root.current, { yPercent: -120, paused: true, duration: 0.5, ease: "power3.inOut" });
       ScrollTrigger.create({
         start: 0, end: "max",
-        onUpdate: (s) => (s.direction === 1 && s.scroll() > 200 ? show.play() : show.reverse()),
+        onUpdate: (s) => (s.direction === 1 && s.scroll() > 200 ? hide.play() : hide.reverse()),
       });
-      gsap.to(".hdr__bar", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.2 } });
     },
     { scope: root }
   );
@@ -45,8 +31,7 @@ export default function Header() {
           </a>
         ))}
       </nav>
-      <Time />
-      <i className="hdr__bar" />
+      <span className="hdr__rec"><i className="rec" />REC <b data-tc>00:00:00</b></span>
     </header>
   );
 }

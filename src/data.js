@@ -1,21 +1,31 @@
-// Placeholder-inhoud: vervang door echte projecten en gegevens.
-export const projects = [
-  { title: "Lumen", type: "Webshop", tags: ["Design", "Next.js"], year: "2026", bg: "#ff4d1c", a: "#0b0b0b", b: "#f4f1ec", shape: 0 },
-  { title: "Orbit Atlas", type: "Datavisualisatie", tags: ["Creative coding", "WebGL"], year: "2026", bg: "#0b0b0b", a: "#f4f1ec", b: "#ff4d1c", shape: 1 },
-  { title: "Kolibrie", type: "Merkidentiteit", tags: ["Branding", "Motion"], year: "2025", bg: "#c9d7ff", a: "#0b0b0b", b: "#ffffff", shape: 2 },
-  { title: "Noord & Zuid", type: "Platform", tags: ["UX", "React"], year: "2025", bg: "#e8ff59", a: "#0b0b0b", b: "#0b0b0b", shape: 3 },
-  { title: "Fjord FM", type: "Interactieve site", tags: ["GSAP", "Audio"], year: "2024", bg: "#2b2b8f", a: "#f4f1ec", b: "#e8ff59", shape: 4 },
-  { title: "Paper Moon", type: "Editorial", tags: ["Design", "CMS"], year: "2024", bg: "#f4b8c8", a: "#0b0b0b", b: "#f4f1ec", shape: 5 },
+// Placeholder-inhoud: vervang door echte films, cijfers en gegevens.
+export const films = [
+  { title: "Zout", type: "Documentaire", role: "Regie · Montage", runtime: "18:40", year: "2026", kind: "ocean" },
+  { title: "Nachtdienst", type: "Korte film", role: "Regie · Grade", runtime: "12:05", year: "2026", kind: "neon" },
+  { title: "Gouden Uur", type: "Commercial", role: "Camera · Montage", runtime: "01:00", year: "2025", kind: "dusk" },
+  { title: "Stilte in Huis", type: "Korte film", role: "Regie · Montage", runtime: "09:32", year: "2025", kind: "window" },
+  { title: "Zandzee", type: "Videoclip", role: "Regie · Grade", runtime: "03:48", year: "2024", kind: "dunes" },
+  { title: "Voor het Doek", type: "Livefilm", role: "Camera · Montage", runtime: "52:10", year: "2024", kind: "stage" },
 ];
 
-export const services = ["Webdesign", "Creative coding", "Motion", "Branding", "Interactie", "Frontend"];
+export const strip = [
+  ["Regie", "dusk"], ["Camera", "neon"], ["Montage", "window"],
+  ["Colorgrading", "ocean"], ["Sounddesign", "stage"], ["Motion", "dunes"],
+];
+
+export const steps = [
+  { n: "01", t: "Script & storyboard", d: "Elke film begint met een scherpe vraag: wat moet de kijker voelen? Ik vertaal het naar scènes, shots en een ritme op papier.", kind: "window" },
+  { n: "02", t: "Opname", d: "Compacte crew, natuurlijk licht waar het kan. Ik draai met een duidelijk plan en ruimte voor het toeval dat het beeld levend maakt.", kind: "dusk" },
+  { n: "03", t: "Montage", d: "Hier wordt het verhaal gemaakt. Snijden, tempo, stilte, muziek: elke cut is een keuze die iets zegt.", kind: "neon" },
+  { n: "04", t: "Grade & sound", d: "Kleur en geluid geven de film zijn gezicht. Van flat log-beeld naar een look die blijft hangen.", kind: "ocean" },
+];
 
 export const stats = [
-  { value: 8, suffix: "+", label: "jaar ervaring" },
-  { value: 60, suffix: "+", label: "projecten opgeleverd" },
-  { value: 12, suffix: "", label: "awards & mentions" },
+  { value: 9, suffix: "", label: "jaar achter de camera" },
+  { value: 70, suffix: "+", label: "films gemonteerd" },
+  { value: 14, suffix: "", label: "festivalselecties" },
 ];
 
-export const stack = ["GSAP", "React", "TypeScript", "WebGL", "Figma", "Sanity", "Node"];
+export const tools = ["DaVinci Resolve", "Premiere Pro", "After Effects", "Cinema camera's", "Sounddesign", "Drone"];
 
 export const email = "hallo@phil.nl";

@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { gsap, useGSAP, isCoarse } from "../lib/gsap.js";
 
-/** Eigen cursor: een stip die uitgroeit tot een label boven elementen met data-cursor. */
+/** Zoeker-cursor: vier haakjes die op elementen met data-cursor "scherpstellen". */
 export default function Cursor() {
   const root = useRef(null);
   const label = useRef(null);
@@ -9,25 +9,28 @@ export default function Cursor() {
   useGSAP(
     () => {
       if (isCoarse) return;
-      const dot = root.current.firstChild;
+      const box = root.current.querySelector(".vf");
       gsap.set(root.current, { xPercent: -50, yPercent: -50 });
-      const x = gsap.quickTo(root.current, "x", { duration: 0.35, ease: "power3.out" });
-      const y = gsap.quickTo(root.current, "y", { duration: 0.35, ease: "power3.out" });
+      const x = gsap.quickTo(root.current, "x", { duration: 0.3, ease: "power3.out" });
+      const y = gsap.quickTo(root.current, "y", { duration: 0.3, ease: "power3.out" });
+      const size = (s, rot = 0) => gsap.to(box, { width: s, height: s, rotation: rot, duration: 0.55, ease: "expo.out" });
 
       const move = (e) => { x(e.clientX); y(e.clientY); };
       const over = (e) => {
         const t = e.target.closest?.("[data-cursor]");
         if (t) {
           label.current.textContent = t.dataset.cursor;
-          gsap.to(dot, { width: 92, height: 92, duration: 0.5, ease: "expo.out" });
-          gsap.to(label.current, { opacity: 1, scale: 1, duration: 0.3, delay: 0.05 });
+          size(104);
+          gsap.to(label.current, { opacity: 1, scale: 1, duration: 0.3, delay: 0.06 });
+          gsap.to(".vf__dot", { scale: 0, duration: 0.2 });
         } else {
-          gsap.to(dot, { width: 14, height: 14, duration: 0.5, ease: "expo.out" });
-          gsap.to(label.current, { opacity: 0, scale: 0.6, duration: 0.2 });
+          size(30);
+          gsap.to(label.current, { opacity: 0, scale: 0.7, duration: 0.2 });
+          gsap.to(".vf__dot", { scale: 1, duration: 0.3 });
         }
       };
-      const down = () => gsap.to(dot, { scale: 0.8, duration: 0.12 });
-      const up = () => gsap.to(dot, { scale: 1, duration: 0.5, ease: "elastic.out(1,.4)" });
+      const down = () => gsap.to(box, { scale: 0.82, duration: 0.1 });
+      const up = () => gsap.to(box, { scale: 1, duration: 0.6, ease: "elastic.out(1,.4)" });
       addEventListener("pointermove", move, { passive: true });
       addEventListener("pointerover", over);
       addEventListener("pointerdown", down);
@@ -44,7 +47,7 @@ export default function Cursor() {
 
   return (
     <div className="cursor" ref={root} aria-hidden="true">
-      <div className="cursor__dot"><span ref={label} /></div>
+      <div className="vf"><i /><i /><i /><i /><b className="vf__dot" /><span ref={label} /></div>
     </div>
   );
 }
