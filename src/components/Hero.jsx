@@ -1,6 +1,8 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "../lib/gsap.js";
 import Logo from "./Logo.jsx";
+import Waves from "./Waves.jsx";
+import { heroLayers } from "../lib/palette.js";
 
 export default function Hero({ ready }) {
   const root = useRef(null);
@@ -32,6 +34,9 @@ export default function Hero({ ready }) {
       const onMove = (e) => armed && qw(78 + 22 * (e.clientX / innerWidth));
       addEventListener("pointermove", onMove, { passive: true });
 
+      gsap.to(".hero__logo", { y: -16, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 });
+      gsap.to(".hero__waves", { yPercent: 8, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
+
       const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
       gsap.to(".hero__logo-wrap", { yPercent: 25, rotate: 6, scale: 0.9, ease: "none", scrollTrigger: st });
       gsap.to(".hero__title", { yPercent: -22, ease: "none", scrollTrigger: st });
@@ -45,6 +50,7 @@ export default function Hero({ ready }) {
 
   return (
     <section className="hero" id="top" ref={root}>
+      <Waves className="hero__waves" layers={heroLayers} />
       <i className="bar bar--t" /><i className="bar bar--b" />
       <div className="hero__meta">
         <span>Filmmaker &amp; editor</span>

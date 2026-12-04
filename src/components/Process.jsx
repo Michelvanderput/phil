@@ -2,6 +2,8 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "../lib/gsap.js";
 import { steps } from "../data.js";
 import Still from "./Still.jsx";
+import Waves from "./Waves.jsx";
+import { darkLayers, C } from "../lib/palette.js";
 
 /** Horizontale "rol": de sectie pint en de filmstrip schuift zijwaarts tijdens het scrollen. */
 export default function Process() {
@@ -36,6 +38,7 @@ export default function Process() {
 
   return (
     <section className="proc dark" id="proces" ref={root}>
+      <Waves className="proc__waves" layers={darkLayers("#1d1066", "#221270", "#281480")} />
       <div className="proc__hud">
         <span>Process</span>
         <span><b className="proc__n">01</b> / {String(steps.length).padStart(2, "0")}</span>

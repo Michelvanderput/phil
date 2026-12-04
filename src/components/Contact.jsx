@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import { gsap, useGSAP, SplitText, isCoarse, padMasks } from "../lib/gsap.js";
 import { email } from "../data.js";
 import Logo from "./Logo.jsx";
+import Waves from "./Waves.jsx";
+import { darkLayers, C } from "../lib/palette.js";
 
 const date = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "2-digit", year: "2-digit" }).format(new Date());
 
@@ -12,11 +14,6 @@ export default function Contact() {
 
   useGSAP(
     () => {
-      gsap.fromTo(".contact__bg", { scale: 0.9, borderRadius: "64px" }, {
-        scale: 1, borderRadius: "0px", ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top bottom", end: "top 20%", scrub: true },
-      });
-
       SplitText.create(".contact__title", {
         type: "lines,chars", mask: "lines", autoSplit: true,
         onSplit: (self) => {
@@ -38,7 +35,6 @@ export default function Contact() {
           .fromTo(".clap__flash", { opacity: 0.9 }, { opacity: 0, duration: 0.4 }, "<");
       };
       gsap.from(body, { y: 80, opacity: 0, rotate: -3, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: body, start: "top 90%", once: true, onEnter: () => gsap.delayedCall(0.9, snapRef.current) } });
-      gsap.fromTo(".contact__title", { fontStretch: "72%" }, { fontStretch: "100%", ease: "none", scrollTrigger: { trigger: ".contact__title", start: "top 95%", end: "top 35%", scrub: true } });
       gsap.from(".contact__logo", { yPercent: 40, opacity: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".contact__logo", start: "top 100%", once: true } });
 
       if (!isCoarse) {
@@ -62,7 +58,7 @@ export default function Contact() {
 
   return (
     <section className="contact dark" id="contact" ref={root}>
-      <div className="contact__bg" />
+      <Waves className="contact__waves" layers={darkLayers("#40094d", "#2f0e5c", "#3a1270")} />
       <div className="contact__in">
         <p className="contact__label">(Contact)</p>
         <h2 className="contact__title">Ready for <span className="it">your take?</span></h2>

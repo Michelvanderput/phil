@@ -37,34 +37,34 @@ export default function Still({ kind = "dusk", className = "" }) {
   switch (kind) {
     case "neon":
       scene = (<>
-        <Defs id={id} sky={["#0b0b2b", "#5b1a7a", "#ff3d8b"]} />
+        <Defs id={id} sky={["#16041f", "#6b1fd1", "#e22cf0"]} />
         <rect width="1600" height="900" fill={`url(#${id}s)`} />
-        <path d={skyline} fill="#07070f" />
-        {lit.map(([x, y], i) => <rect key={i} x={x} y={y} width="14" height="20" fill={i % 3 ? "#3df2e0" : "#ffd23d"} />)}
-        <rect y="760" width="1600" height="140" fill="#ff3d8b" opacity=".18" />
+        <path d={skyline} fill="#12031c" />
+        {lit.map(([x, y], i) => <rect key={i} x={x} y={y} width="14" height="20" fill={i % 3 ? "#7dff8a" : "#f4ffe9"} />)}
+        <rect y="760" width="1600" height="140" fill="#e22cf0" opacity=".25" />
         {rain.map(([x, y], i) => <line key={i} x1={x} y1={y} x2={x - 18} y2={y + 70} stroke="#cfe" strokeOpacity=".28" strokeWidth="2" />)}
         <Flare id={id} x={800} y={600} />
       </>);
       break;
     case "window":
       scene = (<>
-        <Defs id={id} sky={["#1c1510", "#0e0a08"]} extra={<linearGradient id={`${id}w`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff3d6" /><stop offset="1" stopColor="#ffc476" /></linearGradient>} />
+        <Defs id={id} sky={["#2a0d3a", "#14041f"]} extra={<linearGradient id={`${id}w`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f4ffe9" /><stop offset="1" stopColor="#f0a0ff" /></linearGradient>} />
         <rect width="1600" height="900" fill={`url(#${id}s)`} />
-        <polygon points="480,640 1120,640 1500,900 120,900" fill="#ffd9a0" opacity=".16" />
+        <polygon points="480,640 1120,640 1500,900 120,900" fill="#f0c8ff" opacity=".18" />
         <rect x="480" y="150" width="640" height="490" fill={`url(#${id}w)`} />
-        <path d="M800 150V640M480 395H1120" stroke="#0e0a08" strokeWidth="14" />
-        <circle cx="610" cy="470" r="44" fill="#0a0706" />
-        <path d="M545 640 Q550 520 610 515 Q670 520 675 640Z" fill="#0a0706" />
+        <path d="M800 150V640M480 395H1120" stroke="#14041f" strokeWidth="14" />
+        <circle cx="610" cy="470" r="44" fill="#0d0216" />
+        <path d="M545 640 Q550 520 610 515 Q670 520 675 640Z" fill="#0d0216" />
       </>);
       break;
     case "ocean":
       scene = (<>
-        <Defs id={id} sky={["#0e2a3a", "#2a7f8a", "#f7c59f"]} extra={<linearGradient id={`${id}o`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b5c68" /><stop offset="1" stopColor="#06202b" /></linearGradient>} />
+        <Defs id={id} sky={["#1c0f6e", "#7a45e8", "#f7b8ff"]} extra={<linearGradient id={`${id}o`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2b1fb0" /><stop offset="1" stopColor="#0d0640" /></linearGradient>} />
         <rect width="1600" height="900" fill={`url(#${id}s)`} />
         <circle cx="800" cy="520" r="150" fill={`url(#${id}g)`} />
-        <circle cx="800" cy="520" r="62" fill="#fff6e4" />
+        <circle cx="800" cy="520" r="62" fill="#f4ffe9" />
         <rect y="540" width="1600" height="360" fill={`url(#${id}o)`} />
-        <rect x="735" y="540" width="130" height="360" fill="#ffe7bd" opacity=".45" filter={`url(#${id}b)`} />
+        <rect x="735" y="540" width="130" height="360" fill="#f7d8ff" opacity=".5" filter={`url(#${id}b)`} />
         <path d="M0 640 Q200 620 400 640 T800 640 T1200 640 T1600 640" stroke="#fff" strokeOpacity=".16" strokeWidth="3" fill="none" />
         <path d="M0 740 Q200 715 400 740 T800 740 T1200 740 T1600 740" stroke="#fff" strokeOpacity=".12" strokeWidth="4" fill="none" />
         <Flare id={id} x={800} y={522} />
@@ -72,19 +72,19 @@ export default function Still({ kind = "dusk", className = "" }) {
       break;
     case "dunes":
       scene = (<>
-        <Defs id={id} sky={["#f6c36b", "#e8793a", "#8a3220"]} />
+        <Defs id={id} sky={["#ffd0f6", "#e22cf0", "#4a0f58"]} />
         <rect width="1600" height="900" fill={`url(#${id}s)`} />
         <circle cx="400" cy="310" r="220" fill={`url(#${id}g)`} opacity=".6" />
-        <circle cx="400" cy="310" r="105" fill="#fff2c4" />
-        <path d="M0 640 Q400 520 800 630 T1600 590 V900 H0Z" fill="#b3481f" />
-        <path d="M0 740 Q500 620 900 730 T1600 700 V900 H0Z" fill="#7d2e17" />
-        <path d="M0 830 Q600 740 1100 820 T1600 800 V900 H0Z" fill="#3a120c" />
+        <circle cx="400" cy="310" r="105" fill="#f4ffe9" />
+        <path d="M0 640 Q400 520 800 630 T1600 590 V900 H0Z" fill="#c53be0" />
+        <path d="M0 740 Q500 620 900 730 T1600 700 V900 H0Z" fill="#7a1f9a" />
+        <path d="M0 830 Q600 740 1100 820 T1600 800 V900 H0Z" fill="#2a0838" />
         <Flare id={id} x={400} y={312} />
       </>);
       break;
     case "stage":
       scene = (<>
-        <Defs id={id} sky={["#0a0812", "#050409"]} extra={<linearGradient id={`${id}l`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".55" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>} />
+        <Defs id={id} sky={["#1d0630", "#0c0216"]} extra={<linearGradient id={`${id}l`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".55" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>} />
         <rect width="1600" height="900" fill={`url(#${id}s)`} />
         <polygon points="700,0 900,0 1180,900 420,900" fill={`url(#${id}l)`} />
         <polygon points="250,0 330,0 620,900 60,900" fill={`url(#${id}l)`} opacity=".4" />
@@ -96,12 +96,12 @@ export default function Still({ kind = "dusk", className = "" }) {
       break;
     default: // dusk
       scene = (<>
-        <Defs id={id} sky={["#1a1245", "#d4492f", "#ffb866"]} />
+        <Defs id={id} sky={["#2b1fb0", "#e22cf0", "#ffc2f6"]} />
         <rect width="1600" height="900" fill={`url(#${id}s)`} />
         <circle cx="1060" cy="560" r="210" fill={`url(#${id}g)`} opacity=".55" />
-        <circle cx="1060" cy="560" r="70" fill="#fff4d6" />
-        <path d={mountains1} fill="#4a1e3a" opacity=".92" />
-        <path d={mountains2} fill="#120a1c" />
+        <circle cx="1060" cy="560" r="70" fill="#f4ffe9" />
+        <path d={mountains1} fill="#5a1470" opacity=".92" />
+        <path d={mountains2} fill="#1a0830" />
         <Flare id={id} x={1060} y={562} />
       </>);
   }

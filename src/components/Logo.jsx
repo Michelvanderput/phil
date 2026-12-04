@@ -1,13 +1,15 @@
 import { useRef } from "react";
 import { gsap, useGSAP, reduceMotion } from "../lib/gsap.js";
+import { logoTextures } from "../lib/texture.js";
 
 /**
  * Het Phil-teken. De lens volgt de pointer, de kop kantelt mee, hij knippert,
  * schrikt bij een klik en kijkt rond zodra niemand beweegt.
- * Kleuren via CSS: `color` = vorm, `--logo-core` = kern van de lens.
+ * Kleuren via CSS: --logo-body, --logo-sclera, --logo-iris, --logo-core.
  */
 export default function Logo({ className = "", wander = false, intro = false }) {
   const ref = useRef(null);
+  const tex = logoTextures();
 
   useGSAP(
     () => {
@@ -100,10 +102,15 @@ export default function Logo({ className = "", wander = false, intro = false }) 
   return (
     <svg ref={ref} className={`logo ${className}`} viewBox="8 8 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Phil mark, a camera-P whose lens follows you">
       <g className="sym">
-        <path fill="currentColor" fillRule="evenodd" d="M49 56A8 8 0 0 1 57 48H149A20 20 0 0 1 169 68V132A20 20 0 0 1 149 152H97V200A8 8 0 0 1 89 208H57A8 8 0 0 1 49 200Z M147 100A22 22 0 1 0 103 100A22 22 0 1 0 147 100Z" />
-        <path className="cone" fill="currentColor" d="M167 84A8 8 0 0 1 170.76 77.22L194.76 62.22A8 8 0 0 1 207 69L207 131A8 8 0 0 1 194.76 137.78L170.76 122.78A8 8 0 0 1 167 116Z" />
-        <circle className="ring" cx="125" cy="100" r="14" fill="currentColor" />
-        <circle className="core" cx="125" cy="100" r="6" fill="var(--logo-core, #fff)" />
+        <path fill="var(--logo-body)" fillRule="evenodd" d="M49 56A8 8 0 0 1 57 48H149A20 20 0 0 1 169 68V132A20 20 0 0 1 149 152H97V200A8 8 0 0 1 89 208H57A8 8 0 0 1 49 200Z M147 100A22 22 0 1 0 103 100A22 22 0 1 0 147 100Z" />
+        <image href={tex.body} x="49" y="48" width="120" height="160" style={{ imageRendering: "pixelated" }} />
+        <g className="cone">
+          <path fill="var(--logo-body)" d="M167 84A8 8 0 0 1 170.76 77.22L194.76 62.22A8 8 0 0 1 207 69L207 131A8 8 0 0 1 194.76 137.78L170.76 122.78A8 8 0 0 1 167 116Z" />
+          <image href={tex.cone} x="166" y="60" width="44" height="80" style={{ imageRendering: "pixelated" }} />
+        </g>
+        <circle cx="125" cy="100" r="22" fill="var(--logo-sclera)" />
+        <circle className="ring" cx="125" cy="100" r="14" fill="var(--logo-iris)" />
+        <circle className="core" cx="125" cy="100" r="6" fill="var(--logo-core)" />
       </g>
     </svg>
   );
