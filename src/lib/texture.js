@@ -8,13 +8,13 @@ const hex = (c) => { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255
  *  - up:    scherpe rand onderaan, korrel die naar boven uitdooft
  *  - solid: alles onder de golflijn is gevuld
  */
-export function waveTexture({ W = 720, H = 405, color, base = 0.3, amp = 0.05, cycles = 3, phase = 0, mode = "down", fade = 0.3, edge = 2, seed = 1, specks = 0, speckColor = "#3b2bff" }) {
+export function waveTexture({ W = 720, H = 405, color, color2, edgeColor, base = 0.3, amp = 0.05, cycles = 3, phase = 0, mode = "down", fade = 0.3, edge = 3, seed = 1, specks = 0, speckColor = "#3b2bff" }) {
   const cv = document.createElement("canvas");
   cv.width = W; cv.height = H;
   const ctx = cv.getContext("2d");
   const img = ctx.createImageData(W, H);
   const d = img.data, R = rng(seed);
-  const [r, g, b] = hex(color), [sr, sg, sb] = hex(speckColor);
+  const [r, g, b] = hex(color), [sr, sg, sb] = hex(speckColor), c2 = color2 ? hex(color2) : null, ec = edgeColor ? hex(edgeColor) : null;
   const A = (Math.PI * 2 * cycles) / W;
   const put = (x, y, rr, gg, bb) => { const i = (y * W + x) * 4; d[i] = rr; d[i + 1] = gg; d[i + 2] = bb; d[i + 3] = 255; };
 
@@ -27,15 +27,21 @@ export function waveTexture({ W = 720, H = 405, color, base = 0.3, amp = 0.05, c
       for (let y = Math.max(0, Math.floor(e)); y < Math.min(H, e + len); y++) {
         const t = (y - e) / len;
         const dens = y - e < edge ? 1 : Math.pow(1 - t, 1.6);
-        if (R() < dens) put(x, y, r, g, b);
-        else if (specks && R() < specks * dens) put(x, y, sr, sg, sb);
+        if (R() < dens) {
+          if (ec && y - e < edge) put(x, y, ec[0], ec[1], ec[2]);
+          else if (c2 && R() < Math.pow(t, 0.9)) put(x, y, c2[0], c2[1], c2[2]);
+          else put(x, y, r, g, b);
+        } else if (specks && R() < specks * dens) put(x, y, sr, sg, sb);
       }
     } else {
       for (let y = Math.max(0, Math.floor(e - len)); y < Math.min(H, e); y++) {
         const t = (e - y) / len;
         const dens = e - y < edge ? 1 : Math.pow(1 - t, 1.6);
-        if (R() < dens) put(x, y, r, g, b);
-        else if (specks && R() < specks * dens) put(x, y, sr, sg, sb);
+        if (R() < dens) {
+          if (ec && e - y < edge) put(x, y, ec[0], ec[1], ec[2]);
+          else if (c2 && R() < Math.pow(t, 0.9)) put(x, y, c2[0], c2[1], c2[2]);
+          else put(x, y, r, g, b);
+        } else if (specks && R() < specks * dens) put(x, y, sr, sg, sb);
       }
     }
   }
@@ -98,11 +104,12 @@ function rim(d, rule, box, scale, seed, radius = 6) {
 }
 
 let logo;
+/** Drie korrelvarianten per vorm: wisselen ze snel af dan "kookt" de korrel zoals handgetekende animatie. */
 export function logoTextures() {
   if (!logo) {
     logo = {
-      body: rim(BODY, "evenodd", { x: 49, y: 48, w: 120, h: 160 }, 2, 7),
-      cone: rim(CONE, "nonzero", { x: 166, y: 60, w: 44, h: 80 }, 2, 11, 2.5),
+      body: [7, 19, 31].map((sd) => rim(BODY, "evenodd", { x: 49, y: 48, w: 120, h: 160 }, 2, sd)),
+      cone: [11, 23, 37].map((sd) => rim(CONE, "nonzero", { x: 166, y: 60, w: 44, h: 80 }, 2, sd, 2.5)),
     };
   }
   return logo;
